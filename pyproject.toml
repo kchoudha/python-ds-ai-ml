@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-ds-ai-ml"
+version = "1.0.0"
+description = "Comprehensive Python Learning Project: From Fundamentals to Data Science & AI/ML"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Python Learning Community", email = "learn@example.com"}
+]
+keywords = ["python", "data-science", "machine-learning", "ai", "deep-learning", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.9.0",
+    "flake8>=6.1.0",
+    "pylint>=2.17.0",
+    "mypy>=1.5.0",
+]
+
+[project.optional-dependencies]
+deep-learning = [
+    "tensorflow>=2.13.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+]
+nlp = [
+    "nltk>=3.8.1",
+    "textblob>=0.17.1",
+    "spacy>=3.7.0",
+    "transformers>=4.32.0",
+]
+visualization = [
+    "plotly>=5.17.0",
+    "bokeh>=3.3.0",
+    "dash>=2.13.0",
+]
+dev = [
+    "jupyter>=1.0.0",
+    "ipython>=8.16.0",
+    "notebook>=7.0.0",
+]
+all = [
+    "python-ds-ai-ml[deep-learning,nlp,visualization,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/python-ds-ai-ml"
+Documentation = "https://github.com/yourusername/python-ds-ai-ml/tree/main/docs"
+Repository = "https://github.com/yourusername/python-ds-ai-ml"
+Issues = "https://github.com/yourusername/python-ds-ai-ml/issues"
+
+[tool.setuptools]
+packages = ["python_learning"]
+package-dir = {"" = "src"}
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=src/python_learning --cov-report=html --cov-report=term-missing"
+
+[tool.isort]
+profile = "black"
+line_length = 100
